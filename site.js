@@ -1,0 +1,16 @@
+(()=>{const b=document.querySelector('.menu-btn'),n=document.querySelector('nav.main');
+b&&b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+const lb=document.querySelector('.lb'),li=lb.querySelector('img'),links=[...document.querySelectorAll('[data-lb]')];let i=0;
+const show=k=>{i=(k+links.length)%links.length;li.src=links[i].href;li.alt=links[i].querySelector('img').alt;lb.classList.add('on')};
+links.forEach((a,k)=>a.addEventListener('click',e=>{e.preventDefault();show(k)}));
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');lb.querySelector('.p').onclick=()=>show(i-1);lb.querySelector('.n').onclick=()=>show(i+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+const f=document.getElementById('enquiry');if(!f)return;
+const r=new URLSearchParams(location.search).get('room');if(r)[...f.room.options].forEach(o=>{if(o.text===r)o.selected=true});
+const t=new Date().toISOString().slice(0,10);f.in.min=t;f.out.min=t;f.in.addEventListener('change',()=>{f.out.min=f.in.value});
+let via='wa';f.querySelectorAll('button[data-via]').forEach(x=>x.addEventListener('click',()=>via=x.dataset.via));
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;
+const msg=`Hello Hotel Hima,\n\nI would like to check availability.\nName: ${f.name.value}\nContact: ${f.contact.value}\nCheck-in: ${f.in.value}\nCheck-out: ${f.out.value}\nRoom: ${f.room.value}\nRooms/guests: ${f.guests.value||'-'}\n${f.msg.value?'\n'+f.msg.value+'\n':''}`;
+if(via==='wa')window.open('https://wa.me/9779716825192?text='+encodeURIComponent(msg),'_blank','noopener');
+else location.href='mailto:hotelhimanepal@gmail.com?subject='+encodeURIComponent('Room enquiry '+f.in.value+' to '+f.out.value)+'&body='+encodeURIComponent(msg)});})();

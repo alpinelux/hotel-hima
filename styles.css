@@ -159,3 +159,5 @@ footer.site .base{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padd
 .wa-float svg{width:30px;height:30px}
 .note{font-size:.9rem;color:var(--muted)}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.price{margin:0 0 .4em;color:var(--muted);font-size:.95rem}.price b{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--gold-d);margin-right:4px}
+.card p a{color:var(--navy)}
